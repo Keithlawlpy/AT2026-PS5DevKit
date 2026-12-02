@@ -16,7 +16,7 @@ public class ThirdPersonShooterController : MonoBehaviour
     private ThirdPersonController thirdPersonController;
     [SerializeField] private StarterAssetsInputs starterAssetsInputs;
 
-    // Existing third-person camera and aiming references.
+    // third-person camera and aiming references.
     [SerializeField] private CinemachineCamera aimVirtualCamera;
     [SerializeField] private float normalSenitivity;
     [SerializeField] private float aimSenitivity;
@@ -30,7 +30,6 @@ public class ThirdPersonShooterController : MonoBehaviour
 
     private void Awake()
     {
-        // Find the required components on the player object.
         thirdPersonController = GetComponent<ThirdPersonController>();
         starterAssetsInputs = GetComponent<StarterAssetsInputs>();
     }
@@ -57,7 +56,7 @@ public class ThirdPersonShooterController : MonoBehaviour
             thirdPersonController.SetSensitivity(normalSenitivity);
         }
 
-        // Cast a ray from the center of the screen to find the point being aimed at.
+        // raycasts
         Vector2 screenCenterpPoint = new Vector2(Screen.width / 2f, Screen.height / 2f);
         Ray ray = Camera.main.ScreenPointToRay(screenCenterpPoint);
 
@@ -72,6 +71,7 @@ public class ThirdPersonShooterController : MonoBehaviour
         if (starterAssetsInputs.shoot)
         {
             Debug.Log("starterAssetsInputs.shoot is true, shooting bullet");
+
             // Spawn the projectile toward the point found by the aiming raycast.
             Vector3 aimDirection = (worldAimTarget - bulletSpawnPoint.position).normalized;
             Transform projectileTransform = Instantiate(pfBulletProjectile, bulletSpawnPoint.position, Quaternion.LookRotation(aimDirection, Vector3.up));
@@ -84,9 +84,7 @@ public class ThirdPersonShooterController : MonoBehaviour
                 Debug.Log("Bullet passed on to hapatics");
             }
 
-            // Reset the one-shot input so one press creates one bullet.
             starterAssetsInputs.shoot = false;
-
 
         }
     }
