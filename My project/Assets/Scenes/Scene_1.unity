@@ -1790,9 +1790,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Third_person_hapatics
   vibrationSource: {fileID: 1221041501}
-  marbleVibrationClip: {fileID: 8300000, guid: 746aa35bbd112a744a01a282d03c59c8, type: 3}
-  glassVibrationClip: {fileID: 8300000, guid: 78f0805b9103fa64ab2dc13d754d6177, type: 3}
-  metalVibrationClip: {fileID: 8300000, guid: 7a74e2561aaecb4449e7e28092823666, type: 3}
+  marbleVibrationClip: {fileID: 8300000, guid: f7d99828a59f4a5458464720e6a213ba, type: 3}
+  glassVibrationClip: {fileID: 8300000, guid: caadb4cfe2eef8b48963bfdac5172990, type: 3}
+  metalVibrationClip: {fileID: 8300000, guid: 0bcd472823673f44a8f1c4efd88f328e, type: 3}
 --- !u!1 &1764214107
 GameObject:
   m_ObjectHideFlags: 0
