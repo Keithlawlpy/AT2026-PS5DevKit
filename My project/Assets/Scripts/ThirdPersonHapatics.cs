@@ -13,6 +13,7 @@ public class Third_person_hapatics : MonoBehaviour
 #if UNITY_EDITOR || UNITY_PS5
     [Header("Advanced Vibration Audio")]
     [SerializeField] private AudioSource vibrationSource;
+    //[SerializeField] private AudioSource soundSource;
     [SerializeField] private AudioClip marbleVibrationClip;
     [SerializeField] private AudioClip glassVibrationClip;
     [SerializeField] private AudioClip metalVibrationClip;
@@ -74,6 +75,7 @@ public class Third_person_hapatics : MonoBehaviour
         vibrationSource.Stop();
         vibrationSource.clip = materialClip;
         vibrationSource.PlayOnGamepad(m_Gamepad.slotIndex);
+        //soundSource.PlayOnGamepad(m_Gamepad.slotIndex);
         stopHapticsCoroutine = StartCoroutine(StopHapticsAfterDelay(materialClip.length));
 #endif
     }
@@ -89,6 +91,7 @@ public class Third_person_hapatics : MonoBehaviour
         vibrationSource.playOnAwake = false;
         vibrationSource.loop = false;
         vibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+        //soundSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Speaker;
     }
 
     private void TryConfigureDualSense()
