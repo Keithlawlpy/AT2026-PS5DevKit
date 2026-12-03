@@ -2,17 +2,16 @@ using UnityEngine;
 using System.Collections;
 using StarterAssets;
 using System;
+using Unity.VisualScripting;
 
 public class Respawn : MonoBehaviour
 {
-    private BoxCollider RespawnBox;
     [SerializeField] private Transform respawnPoint;
-    private ThirdPersonController playerController;
-
+    [SerializeField] private float threshold;
 
     void Start()
     {
-
+        
     }
 
     
@@ -22,18 +21,18 @@ public class Respawn : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void FixedUpdate()
     {
-        if(other.CompareTag("Player"))
+        if (transform.position.y < threshold)
         {
-            playerController = other.GetComponent<ThirdPersonController>();
-            if (playerController != null)
-            {
-                playerController.transform.position = respawnPoint.position;
-            }
-
-            Debug.Log("Player has entered the respawn area and has been moved to the respawn point.");
+            RespawnPlayer();
         }
+    }
+
+    void RespawnPlayer()
+    {
+        transform.position = respawnPoint.position;
 
     }
+
 }
